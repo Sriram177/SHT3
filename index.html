@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Textiles Flipbook</title>
+    
+    <!-- Include the Page-Flip library from a reliable open-source CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+    <style>
+        body {
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .flipbook-container {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .page {
+            background-color: white;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        .page img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- This container holds your book -->
+    <div id="book" class="flipbook-container">
+        <!-- Page 1: Cover -->
+        <div class="page" data-density="hard">
+            <img src="page1.JPG" alt="Cover Page">
+        </div>
+        <!-- Page 2 -->
+        <div class="page">
+            <img src="page2.JPG" alt="Page 2">
+        </div>
+        <!-- Page 3 -->
+        <div class="page">
+            <img src="page3.JPG" alt="Page 3">
+        </div>
+        <!-- Page 4 -->
+        <div class="page">
+            <img src="page4.JPG" alt="Page 4">
+        </div>
+        <!-- Page 5: Back Cover -->
+        <div class="page" data-density="hard">
+            <img src="page5.JPG" alt="Back Cover">
+        </div>
+    </div>
+
+    <script>
+        // Initialize the flipbook animation
+        const pageFlip = new St.PageFlip(document.getElementById("book"), {
+            width: 550, // base page width
+            height: 700, // base page height
+            size: "stretch",
+            minWidth: 315,
+            maxWidth: 1000,
+            minHeight: 420,
+            maxHeight: 1350,
+            maxShadowOpacity: 0.5,
+            showCover: true,
+            mobileScrollSupport: false
+        });
+
+        // Load the pages
+        pageFlip.loadFromHTML(document.querySelectorAll(".page"));
+    </script>
+
+</body>
+</html>
